@@ -17,9 +17,12 @@ For an example of text.js in main directory see: [turf-remove's test file](https
 
 For modules for which datasets not included in the test.js were helpful for testing there is very possibly a test directory. See: [turf-doughnuts test file](https://github.com/Turfjs/turf-donuts/tree/master/test)
 
+### Contributing
+
+Contributions to turf.js are more than welcome. Check out [contributing guidelines](https://github.com/Turfjs/turf/blob/master/CONTRIBUTING.md) for an overview of how you can help. Also help make this wiki or the wikis for all the turf modules amazing.
 
 ### Using turf in the client
 
 Clientside turf is now easy w/ turf.min.js but [browserify](http://browserify.org/) works with any module or collection of them if you don't desire all the turf features). And in the short term future every module may be created with its own minified code runnable in the browser.
 
-This will be a link to wiki page of describing how to use turf.min.js in a little webmap.
+See: [Client side turf howto](https://github.com/Turfjs/turf/wiki/Client-side-turf)
