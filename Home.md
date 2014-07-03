@@ -4,6 +4,8 @@ Turf is a modular collection of GIS functionalities which can be accessed as ind
 
 Each turf module has a readme.md file which explains it's general functionality and has an example of it being applied in a node.js context. 
 
+There are currently 51 turf modules! All of them with passing tests except turf-combine. 
+
 ### Getting Started
 
 See the [turf.js](https://github.com/Turfjs/turf) repo of all the consolidated modules to get a brief intro to installing turf with [npm](https://www.npmjs.org/).  Because turf was created as a collection of node modules it may help to get a little more learned as to node and javascript with [node school](http://nodeschool.io/). Though you certainly don't need to be a node.js expert to use turf.
@@ -23,6 +25,6 @@ Contributions to turf.js are more than welcome. Check out [contributing guidelin
 
 ### Using turf in the client
 
-Clientside turf is now easy w/ turf.min.js but [browserify](http://browserify.org/) works with any module or collection of them if you don't desire all the turf features). And in the short term future every module may be created with its own minified code runnable in the browser.
+Clientside turf is now easy w/ turf.min.js but [browserify](http://browserify.org/) works with any module or collection of them if you don't desire all the turf features. And in the short term future every module may be created with its own minified code runnable in the browser.
 
 See: [Client side turf howto](https://github.com/Turfjs/turf/wiki/Client-side-turf)
