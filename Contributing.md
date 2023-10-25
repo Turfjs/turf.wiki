@@ -2,15 +2,23 @@
 
 ### Deploy to a local Node registry
 
-Very useful to confirm your changes will release to NPM ok. This is necessary if your PR adds or remove dependencies. It's easy for a package to work ok in a local monorepo, but then be missing a dependency if it's installed standalone.
+Very useful to confirm your changes will release to NPM ok. This is necessary if your PR adds or removes dependencies. It's common for a package to work ok in a local monorepo, but then be missing a dependency if it's installed standalone.
 
-(Thank you to @ThomasG77 for [the original instructions](https://github.com/Turfjs/turf/issues/2229#issuecomment-991741754))
+Thank you to [@ThomasG77](https://github.com/ThomasG77) for [the original instructions](https://github.com/Turfjs/turf/issues/2229#issuecomment-991741754)
 
-**In the first console**
+**In one console**
+
+In a new directory initialise and start a local registry using verdaccio. This is similar to publishing the package to NPM, except it only occurs on your local machine.
+
+`npx verdaccio`
+
+Do not kill the console as you need to leave the verdaccio server running.
+
+**In a second console**
 
 Get code
 
-`git clone https://github.com/Turfjs/turf.git`
+`git clone https://github.com/Turfjs/turf.git` <-- or whatever branch you're testing
 
 `cd turf`
 
@@ -18,41 +26,31 @@ Create a local branch and switch to it. Call the branch something meaningful to 
 
 `git checkout -b v7.0.0-pr1234`
 
-Partly follow the release recipe (https://github.com/Turfjs/turf/blob/master/CONTRIBUTING.md#release)
+Instruct lerna to update all the packages in the monorepo for a new release.
 
-yarn lerna version --no-push --no-commit-hooks v7.0.0-pr1234
+`yarn lerna version --no-push --no-commit-hooks v7.0.0-pr1234`
 
-**In a 2nd console**
-
-In a new directory initialise and start a local registry using verdaccio
-
-`npx verdaccio`
-
-Do not kill the console as you need to leave the verdaccio server running.
-
-**Back to the first console**
-
-Create a new user in the empty verdaccio registry. Enter your username, password and email.
+Create a new user in the empty verdaccio registry, and log in. Enter your username, password and email. The user and password can be made up - you're only using them on your local machine.
 
 _Note for this to work I had to use node v18+. Node 16 would bomb out with ECONNREFUSED message._
 
 `npm adduser --registry http://localhost:4873`
 
-Login to local registry using the info you chose above
-
 `npm login --registry http://localhost:4873`
 
-Change registry url in lerna.json from `https://registry.npmjs.org` to `http://localhost:4873` and commit the change to your local branch, otherwise lerna will grumble that you have uncommitted changes.
+Change the registry url in lerna.json from `https://registry.npmjs.org` to `http://localhost:4873`. Commit this change to your local branch, otherwise lerna will grumble that you have uncommitted changes.
 
 `git add -u`
 
 `git commit -m "Update registry for lerna local tests"`
 
-Publish to local registry
+Publish to the local registry running in the other console.
 
 `yarn lerna publish --ignore-scripts from-package`
 
-Create a small test app, and install the new version from your local registry. For the example below, we're testing a change to turf-clusters-dbscan. Replace with whichever module you're testing.
+**In a third console**
+
+Create a simple test app to import the module you're testing, and install the new version from your local registry. For the example below, we're testing a change to turf-clusters-dbscan. Replace with whichever module you're testing.
 
 `yarn add @turf/clusters-dbscan --registry http://localhost:4873`
 
