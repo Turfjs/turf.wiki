@@ -1,2 +1,9 @@
 
 [Nextjs fails to detect ESM modules correctly when using exports in package.json](https://github.com/vercel/next.js/issues/39375#top)
+
+
+Ran into problem with tsup generating d.ts files with incorrect export section ```export default blah``` vs ```export = blah```.
+
+arethetypeswrong reported this as [FalseExportDefault](https://github.com/arethetypeswrong/arethetypeswrong.github.io/blob/main/docs/problems/FalseExportDefault.md)
+
+Found a workaround in this tsup issue https://github.com/egoist/tsup/issues/572#issuecomment-1680153238 We may be able to remove "--cjsInterop --splitting" once that is addressed.
