@@ -16,7 +16,18 @@ Do not kill the console as you need to leave the verdaccio server running.
 
 **In a second console**
 
-Get code
+***Create verdaccio user***
+_You only need to do this when you're setting up verdaccio afresh_
+
+Create a new user in the empty verdaccio registry, and log in. Enter your username, password and email. The user and password can be made up - you're only using them on your local machine.
+
+_Note for this to work I had to use node v18+. Node 16 would bomb out with ECONNREFUSED message._
+
+`npm adduser --registry http://localhost:4873`
+
+`npm login --registry http://localhost:4873`
+
+***Get your working copy ready***
 
 `git clone https://github.com/Turfjs/turf.git` <-- or whatever branch you're testing
 
@@ -30,19 +41,13 @@ Instruct lerna to update all the packages in the monorepo for a new release.
 
 `yarn lerna version --no-push --no-commit-hooks v7.0.0-pr1234`
 
-Create a new user in the empty verdaccio registry, and log in. Enter your username, password and email. The user and password can be made up - you're only using them on your local machine.
-
-_Note for this to work I had to use node v18+. Node 16 would bomb out with ECONNREFUSED message._
-
-`npm adduser --registry http://localhost:4873`
-
-`npm login --registry http://localhost:4873`
-
 Change the registry url in lerna.json from `https://registry.npmjs.org` to `http://localhost:4873`. Commit this change to your local branch, otherwise lerna will grumble that you have uncommitted changes.
 
 `git add -u`
 
 `git commit -m "Update registry for lerna local tests"`
+
+***Publish to your local registry***
 
 Publish to the local registry running in the other console.
 
