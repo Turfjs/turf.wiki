@@ -11,3 +11,8 @@ Found a workaround in this tsup issue https://github.com/egoist/tsup/issues/572#
 [AreTheTypesWrong with Andrew Branch](https://www.youtube.com/watch?v=8pOi1ccd280)
 
 [The Modern Guide to Packaging your JavaScript library](https://github.com/frehner/modern-guide-to-packaging-js-library)
+
+
+[Import named default is typed differently than default import (with moduleResolution: node16))](https://github.com/microsoft/TypeScript/issues/49567)
+
+[What’s confusing about modules?](https://github.com/microsoft/TypeScript/issues/51876)
