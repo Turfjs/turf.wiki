@@ -39,7 +39,7 @@ Create a local branch and switch to it. Call the branch something meaningful to 
 
 Instruct lerna to update all the packages in the monorepo for a new release.
 
-`yarn lerna version --no-push --no-commit-hooks v7.0.0-pr1234`
+`pnpm lerna version --no-push --no-commit-hooks v7.0.0-pr1234`
 
 Change the registry url in lerna.json from `https://registry.npmjs.org` to `http://localhost:4873`. Commit this change to your local branch, otherwise lerna will grumble that you have uncommitted changes.
 
@@ -51,13 +51,13 @@ Change the registry url in lerna.json from `https://registry.npmjs.org` to `http
 
 Publish to the local registry running in the other console.
 
-`yarn lerna publish --ignore-scripts from-package`
+`pnpm lerna publish --ignore-scripts from-package`
 
 **In a third console**
 
 Create a simple test app to import the module you're testing, and install the new version from your local registry. For the example below, we're testing a change to turf-clusters-dbscan. Replace with whichever module you're testing.
 
-`yarn add @turf/clusters-dbscan --registry http://localhost:4873`
+`pnpm add @turf/clusters-dbscan --registry http://localhost:4873`
 
 Confirm installed version is v7.0.0-pr1234
 
