@@ -14,6 +14,12 @@ In a new directory initialise and start a local registry using verdaccio. This i
 
 Do not kill the console as you need to leave the verdaccio server running.
 
+If you ever want to clear your verdaccio state on a Unix-y machine:
+
+```
+rm -r ~/.local/share/verdaccio/storage/*
+```
+
 **In a second console**
 
 ***Create verdaccio user***
