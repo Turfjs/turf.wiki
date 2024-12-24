@@ -6,7 +6,7 @@ Before commencing the release process, in your forked repo make and merge a PR l
 
 Once the release process is started, we want to limit changes to the repository to versioning only. No last minute code tweaks or doc tidy ups!
 
-Don't worry about changing the Turf package versions in any package.json files. We'll use lerna to do that below.
+Don't worry about changing the Turf package versions in package.json files. lerna will do that for us below.
 
 Review PRs merged since the last release and decide what semver bump is required - patch, minor, or major. See [semantic versioning](https://semver.org/).
 
@@ -18,7 +18,9 @@ To make a release as a core contributor, you will need:
 - Turf repository write permission
 - Turf npm organization publish permission
 
-Clone a fresh local copy of the Turfjs/turf Github repository. Not a fork! Starting with a fresh clone will eliminate the change of any local cruft corrupting the release.
+Clone a fresh local copy of the Turfjs/turf Github repository. Starting with a fresh clone will eliminate the chance of any local cruft corrupting the release.
+
+You mustn't use a fork! This has to be a clone of the turfjs/turf repo. Otherwise tags (essential for lerna to work) won't be visible.
 
 ```bash
 git clone git@github.com:Turfjs/turf.git turf-release
@@ -26,11 +28,11 @@ cd turf-release/
 pnpm install --frozen-lockfile
 ```
 
-Create a release branch and switch to it. All building, tagging and publishing will be done on the release branch, and then merged back into master in a later step.
+Create a release branch, switch to it, and then push the new branch to the remote. All building, tagging and publishing will be done on the release branch, and then merged back into master in a later step.
 
 ```bash
-git checkout master -b release-7.1.1
-git push origin release-7.1.1
+git checkout master -b releases/7.1.1
+git push origin releases/7.1.1
 ```
 
 Use lerna to increment the version number of all packages, and create a local commit *without* pushing to origin.  This will also create a local release tag.
@@ -55,8 +57,8 @@ Changes:
 
 Confirm three things before proceeding:
 
-1. The current version is what you expected. This should almost always be the version currently published on [NPM](https://www.npmjs.com/package/@turf/turf).
-2. The changed packages since version is what you'd expect. Again, this should be the version currently published on NPM.
+1. The _current version_ is what you expected. This should almost always be the version currently published on [NPM](https://www.npmjs.com/package/@turf/turf).
+2. The _changed packages since_ version is what you'd expect. Again, this should be the version currently published on NPM.
 3. The new version that lerna is going to bump each package to is what you expected.
 
 If not, this could point to a problem with previous release tags, or some other issue. Discuss with the other maintainers before proceeding.
@@ -68,7 +70,7 @@ Now it is time to prompt the remote build and release process via github actions
 We do this by pushing the release tag and branch to the remote repository. It's the appearance of the vX.X.X tag on the remote that triggers the build.
 
 ```bash
-git push origin release-7.1.1 --follow-tags
+git push origin releases/7.1.1 --follow-tags
 ```
 
 All going well, you will see a release action started in [github actions](https://github.com/Turfjs/turf/actions).
@@ -87,31 +89,25 @@ If the release action was not successful,
 
 If the release action was successful, you now need to merge the release branch back to master. This will allow lerna to find that release tag next time we want to publish.
 
-Creating a PR for this is overkill. A vanilla merge is fine, and less likely to cause problems with the visibility of the version tag during future releases. There shouldn't be any conflicts as hopefully(!) no one has been merging PRs since you started doing the release at the top of this page.
+Create a PR to merge from releases/7.1.1 back to master. There shouldn't be any conflicts as hopefully(!) no one has been merging PRs since you started doing the release at the top of this page.
 
-From the repo you've been working in so far:
+Importantly, when squashing and merging the PR do not delete the release branch. This is where the version tag v7.1.1 will live forevermore.
 
-```bash
-git checkout master
-git merge release-7.1.1
-git commit -m "Merging v7.1.1 release changes into master"
-git push origin master
-```
-
-Importantly, do not delete the release branch as this is where the version tag v7.1.1 lives.
-
-That's the release tagged, published, and merged. Time for the documentation.
+That's the release tagged, published, and merged. Congratulations! 🎉 Time for the documentation.
 
 ### Release Notes
 
-#### Follow-on steps
-- As part of the release action, a draft Github release will have been created at https://github.com/Turfjs/turf/releases with an auto-generated changelog.
-  - Edit and add to the release notes for readability and completeness, specifically noting any breaking changes.  Use past releases as a guide.
-  - Be sure to "Save draft" each time, then ask for a review or edits from other contributors.
-  - Try not to leave the notes unpublished more than a day, people rely on these notes for upgrading.
-  - Once ready, click `Publish release`.  This will make the release notes publicly accessible and notify all watchers of the project.
-  - You can edit and republish your release notes after this, but that will likely notify followers, so best to get it right the first time.
-- Release a new version of the [API docs](https://github.com/Turfjs/turf-www/blob/master/CONTRIBUTING.md) for the https://turfjs.org website.
+As part of the release Github action, a draft Github release will have been created at https://github.com/Turfjs/turf/releases with an auto-generated changelog.
+
+Edit and add to the release notes for readability and completeness, specifically noting any breaking changes or major bug fixes. Use past releases as a guide. Keep the release in draft status until other contributors have had a chance to review.
+
+As people rely on these notes for upgrading though, try to expedite getting them finalised. Ideally not more than a day.
+
+Once ready, click `Publish release` to make the release notes publicly accessible and notify all watchers of the project.
+
+### Website Documentation
+
+Release a new version of the [API docs](https://github.com/Turfjs/turf-www/blob/master/CONTRIBUTING.md) for the https://turfjs.org website.
 
 
 ### Prereleases
