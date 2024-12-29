@@ -81,11 +81,11 @@ Once that is completed, again all going well, you will see your new version of T
 
 If there was a problem - no need to panic - see [Failed Publish](#failed-publish) below for what to do next. 
 
-If the release action was successful, you now need to merge the release branch back to master. This will allow lerna to find that release tag next time we want to publish. TODO you MUST use a normal merge (not squash and merge)
+If the release action was successful, you now need to merge the release branch back to master. Note that this **MUST** be a vanilla merge of the PR - `Merge pull request`. Do not `Squash and merge` as this will leave the release tag "isolated" out on the unmerged release branch, and lerna won't be able to see it during the next release cycle.
 
 Create a PR to merge from releases/7.1.1 back to master. There shouldn't be any conflicts as hopefully(!) no one has been merging PRs since you started doing the release at the top of this page.
 
-Importantly, when squashing and merging the PR do not delete the release branch. This is where the version tag v7.1.1 will live forevermore.
+Importantly, when merging the PR do not delete the release branch. This is where the version tag v7.1.1 will live forevermore.
 
 That's the release tagged, published, and merged. Congratulations! 🎉 Time for the documentation.
 
