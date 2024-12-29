@@ -40,7 +40,7 @@ Use lerna to increment the version number of all packages, and create a local co
 Replace `patch` with the semver bump you want to make.
 
 ```bash
-pnpm lerna version patch --include-merged-tags --no-commit-hooks --no-push
+pnpm lerna version patch --force-publish --include-merged-tags --no-commit-hooks --no-push
 ```
 
 Make sure to read the summary of what lerna is about to do before confirming.
@@ -49,17 +49,19 @@ Make sure to read the summary of what lerna is about to do before confirming.
 lerna notice cli v8.1.7
 lerna info current version 7.1.0
 lerna info Looking for changed packages since v7.1.0
+lerna info Assuming all packages changed
 
 Changes:
  - @turf/turf: 7.1.0 => 7.1.1
  ...
 ```
 
-Confirm three things before proceeding:
+Confirm four things before proceeding:
 
 1. The _current version_ is what you expected. This should almost always be the version currently published on [NPM](https://www.npmjs.com/package/@turf/turf).
 2. The _changed packages since_ version is what you'd expect. Again, this should be the version currently published on NPM.
 3. The new version that lerna is going to bump each package to is what you expected.
+4. lerna assumes all packages have changed, so will keep version numbers in sync across all of Turf.
 
 If not, this could point to a problem with previous release tags, or some other issue. Discuss with the other maintainers before proceeding.
 
@@ -67,7 +69,7 @@ You should now see a single new commit and `v7.1.1` tag on the release branch in
 
 Now it is time to prompt the remote build and release process via github actions.
 
-We do this by pushing the release tag and branch to the remote repository. It's the appearance of the vX.X.X tag on the remote that triggers the build.
+We do this by pushing the release tag and branch to the remote repository. It's the appearance of the vX.X.X tag on the remote that triggers the build and publish step.
 
 ```bash
 git push origin releases/7.1.1 --follow-tags
@@ -77,17 +79,9 @@ All going well, you will see a release action started in [github actions](https:
 
 Once that is completed, again all going well, you will see your new version of Turf [available on NPM]([version](https://www.npmjs.com/package/@turf/turf?activeTab=versions)).
 
-If the release action was not successful, 
-  - commit any changes to master to fix it.
-    - Make a [prerelease](#prerelease) if helpful to make sure the release action is successful.
-  - Then reset by deleting your tag and branch locally and remotely.
-    - `git push --delete origin v7.1.0`
-    - `git tag --delete v7.1.0`
-    - `git push -d origin release-7.0.0`
-    - `git branch -d release-7.0.0`
-  - Now redo the steps above starting with creating "A clean local copy of the Turf Github repository"
+If there was a problem - no need to panic - see [Failed Publish](#failed-publish) below for what to do next. 
 
-If the release action was successful, you now need to merge the release branch back to master. This will allow lerna to find that release tag next time we want to publish.
+If the release action was successful, you now need to merge the release branch back to master. This will allow lerna to find that release tag next time we want to publish. TODO you MUST use a normal merge (not squash and merge)
 
 Create a PR to merge from releases/7.1.1 back to master. There shouldn't be any conflicts as hopefully(!) no one has been merging PRs since you started doing the release at the top of this page.
 
@@ -116,3 +110,22 @@ A [prerelease](https://github.com/Turfjs/turf/blob/master/.github/workflows/prer
 
 When used, it publishes an alpha release to NPM (e.g. `7.0.0-alpha.116` where 116 is the number of commits to master since the last release tag).
 - The version number is calculated by a combination of the output of `git describe` and the `publish:prerelease` script in the root package.json. It is typically setup to do a `minor` prerelease, but can be changed, such as prior to a `major` release.
+
+
+### Failed Publish
+
+If the build or publish action was not successful, you will first need to roll back any release artefacts so far. That includes any tags or branches you created locally, and anything pushed to the remote. Remember that you're working in the Turf repo proper (not a fork) so proceed gently, making sure you understand what each step is doing.
+
+Btw,checkout master again so you'll be able to delete your release branch locally.
+
+```bash
+git checkout master
+git push --delete origin v7.1.0
+git tag --delete v7.1.0
+git push -d origin releases/7.1.0
+git branch -d releases/7.1.0
+```
+
+Once that's done and the Turfjs/turf repo is restored to where it was before you started, time to figure out what went wrong. Any fixes should take place via a normal PR, including reviews. Then recommence the release process from "Clone a fresh local copy of the Turfjs/turf Github repository", ideally blowing away your local clone and starting afresh.
+
+Sometimes it helps to make a [prerelease](#prerelease) if helpful to make sure the release action is successful.
